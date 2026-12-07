@@ -265,11 +265,6 @@ public class PluginManager
 
 	public void loadSideLoadPlugins()
 	{
-		if (!developerMode)
-		{
-			return;
-		}
-
 		File[] files = SIDELOADED_PLUGINS.listFiles();
 		if (files == null)
 		{
