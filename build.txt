@@ -1,0 +1,35 @@
+Check current version in official RuneLite: enable "info panel" plugin and check sidebar
+Current version at this time is 1.13.10
+
+Build/Sync:
+
+1) Checkout local master and fetch/pull latest updates. (Synced with runelite/runelite official master because of commit 534ead9 in sideload branch).
+2) Checkout sideload. Then rebase on master.
+3) To build standalone jar that sideloads jars from ~/.runelite/sideloaded-plugins ->
+
+Run the shadowJar task on the client project:
+
+  	.\gradlew :client:shadowJar
+
+  The task is defined in runelite-client/build.gradle.kts:106. It produces a fat jar with every runtime dependency bundled in, and its
+  manifest sets the main class to net.runelite.client.RuneLite. The output lands at:
+
+  	runelite-client\build\libs\client-<version>-shaded.jar
+
+  Run it with:
+
+  	java -jar runelite-client\build\libs\client-<version>-shaded.jar
+
+
+
+Temurin (Eclipse Adoptium) Java 17.0.19+10
+
+WIN:
+
+"C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin\javaw.exe" "-Drunelite.pluginhub.version=1.13.9" -jar "C:\Users\Azemu\Apps\runelite.jar"
+
+MAC:
+
+~/Library/Java/JavaVirtualMachines/jdk-17.0.19+10/Contents/Home/bin/java -ea \
+  --add-opens=java.desktop/com.apple.eawt=ALL-UNNAMED \
+  -jar runelite.jar --developer-mode
